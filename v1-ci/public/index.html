@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PharmTalk</title>
+<meta name="description" content="Speaking practice with AI simulated patients for Thai pharmacy students. Faculty of Pharmaceutical Sciences, Naresuan University.">
+<meta name="theme-color" content="#557000">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/coach-wave.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="img/logo-192.png" alt="Faculty of Pharmaceutical Sciences, Naresuan University" width="40" height="40">
+    <div class="brand-text">
+      <span class="brand-name">Pharm<span>Talk</span></span>
+      <span class="brand-sub">English for community pharmacy · NU Pharmacy</span>
+    </div>
+  </div>
+  <div id="whoami" class="whoami"></div>
+</header>
+
+<main>
+  <!-- Sign in -->
+  <section id="view-login" class="view login" hidden>
+    <div class="login-card">
+      <div class="login-art" aria-hidden="true">
+        <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+        <div class="bubble">Hi! Ready to talk with a patient in English?<span class="th">สวัสดีครับ มาฝึกพูดกับผู้ป่วยกันเถอะ</span></div>
+        <img class="coach" src="img/coach-wave.webp" alt="" width="407" height="640">
+      </div>
+      <div class="login-form">
+        <img class="login-logo" src="img/logo-192.png" alt="" width="64" height="64">
+        <h1>Welcome to PharmTalk</h1>
+        <p class="muted">Practise talking with simulated patients in English. <span class="th">ฝึกพูดภาษาอังกฤษกับผู้ป่วยจำลองที่เคาน์เตอร์ร้านยา</span></p>
+        <form id="login-form" class="form">
+          <label>Full name <span class="th">ชื่อ-นามสกุล</span><input id="in-name" required autocomplete="name"></label>
+          <label>Student ID <span class="th">รหัสนิสิต</span><input id="in-id" required inputmode="numeric"></label>
+          <label id="code-row" hidden>Class access code <span class="th">รหัสเข้าใช้งานของรายวิชา</span><input id="in-code" autocomplete="off"></label>
+          <p id="login-error" class="error" hidden></p>
+          <button class="btn primary big" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose case -->
+  <section id="view-cases" class="view" hidden>
+    <div class="banner">
+      <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div>
+      <div class="banner-text">
+        <p class="eyebrow">Community pharmacy counter</p>
+        <h1>Choose a case <span class="th">เลือกกรณีศึกษา</span></h1>
+        <p class="banner-lead">A patient is waiting at your counter. Greet them, take a history, and give clear advice in English.</p>
+      </div>
+      <img class="coach" src="img/coach-hello.webp" alt="" width="589" height="640">
+    </div>
+    <div id="case-list" class="case-grid"></div>
+    <div class="card tips">
+      <img class="tips-art" src="img/coach-point.webp" alt="" width="517" height="640">
+      <div>
+        <h2>How it works <span class="th">วิธีใช้งาน</span></h2>
+        <ol>
+          <li>Use <b>Chrome</b> or <b>Safari</b> and allow the microphone. <span class="th">ใช้ Chrome หรือ Safari และอนุญาตให้ใช้ไมโครโฟน</span></li>
+          <li>Tap the microphone, speak as the pharmacist, then tap again to send. <span class="th">แตะไมค์ พูดในบทเภสัชกร แล้วแตะอีกครั้งเพื่อส่ง</span></li>
+          <li>The patient answers out loud. Ask questions one by one; the patient only answers what you ask. <span class="th">ผู้ป่วยจะตอบเฉพาะสิ่งที่ถาม</span></li>
+          <li>When you finish counselling, tap <b>End &amp; get feedback</b>. <span class="th">เมื่อจบการให้คำปรึกษา กด End &amp; get feedback</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice -->
+  <section id="view-practice" class="view practice" hidden>
+    <div class="practice-head">
+      <div class="who-head">
+        <img id="p-avatar" class="avatar lg" alt="Patient photo">
+        <div>
+          <div class="eyebrow" id="p-case-title"></div>
+          <h1 id="p-patient"></h1>
+        </div>
+      </div>
+      <div class="timer" id="timer" aria-label="Elapsed time">00:00</div>
+    </div>
+    <details class="brief" open>
+      <summary>Situation <span class="th">สถานการณ์</span></summary>
+      <p id="p-brief"></p>
+      <p class="th" id="p-brief-th"></p>
+    </details>
+
+    <div id="chat" class="chat" aria-live="polite"></div>
+
+    <div class="controls">
+      <div class="mic-wrap">
+        <button id="mic" class="mic" type="button" aria-label="Start speaking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+        </button>
+        <div id="mic-status" class="mic-status">Tap to speak</div>
+        <div id="interim" class="interim"></div>
+      </div>
+      <form id="type-form" class="type-form">
+        <input id="type-in" placeholder="Or type here… (พิมพ์แทนการพูดได้)" autocomplete="off" maxlength="1500">
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <div class="settings">
+        <label class="switch"><input type="checkbox" id="opt-hide"> Listening mode (hide patient text) <span class="th">ฝึกฟัง</span></label>
+        <label class="switch"><input type="checkbox" id="opt-review"> Check my words before sending <span class="th">ตรวจข้อความก่อนส่ง</span></label>
+        <label class="rate">Voice speed <input type="range" id="opt-rate" min="0.7" max="1.2" step="0.05" value="0.95"></label>
+      </div>
+      <div class="end-row">
+        <button id="btn-quit" class="btn ghost" type="button">Leave</button>
+        <button id="btn-end" class="btn primary" type="button">End &amp; get feedback</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section id="view-feedback" class="view" hidden>
+    <div id="fb-loading" class="card narrow center loading" hidden>
+      <div class="think-art" aria-hidden="true"><img src="img/coach-think.webp" alt="" width="400" height="400"></div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2>Assessing your consultation…</h2>
+      <p class="muted">This usually takes 30 to 60 seconds. <span class="th">กำลังประเมินผล กรุณารอสักครู่</span></p>
+    </div>
+    <div id="fb-error" class="card narrow center" hidden>
+      <div class="think-art small" aria-hidden="true"><img src="img/coach-think.webp" alt="" width="400" height="400"></div>
+      <h2>Could not create feedback</h2>
+      <p id="fb-error-msg" class="error"></p>
+      <button id="fb-retry" class="btn primary" type="button">Try again</button>
+    </div>
+    <div id="fb-result" hidden></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="img/logo-192.png" alt="" width="28" height="28">
+  <span>Faculty of Pharmaceutical Sciences, Naresuan University <span class="th">คณะเภสัชศาสตร์ มหาวิทยาลัยนเรศวร</span></span>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

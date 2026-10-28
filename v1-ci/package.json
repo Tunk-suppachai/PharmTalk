@@ -1,0 +1,16 @@
+{
+  "name": "pharmtalk",
+  "version": "1.0.0",
+  "description": "Voice-based English practice with AI simulated patients for Thai pharmacy students",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}
